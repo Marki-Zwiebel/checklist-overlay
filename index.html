@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* WINDOWS FLUENT DESIGN - MODERNÝ Look */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      color: #333;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .checklist-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* TITLEBAR */
+    .titlebar {
+      -webkit-app-region: drag;
+      background: #f3f3f3;
+      padding: 10px 16px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      flex-shrink: 0;
+      height: 48px;
+    }
+
+    .titlebar h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      letter-spacing: -0.2px;
+    }
+
+    .titlebar-controls {
+      -webkit-app-region: no-drag;
+      display: flex;
+      gap: 4px;
+    }
+
+    .titlebar-btn {
+      background: transparent;
+      border: none;
+      color: #666;
+      font-size: 16px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #edit-btn {
+      width: auto;
+      padding: 0 10px;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .titlebar-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: #000;
+    }
+
+    /* CONTAINER */
+    .checklist-container {
+      display: flex;
+      flex-direction: column;
+      height: calc(100% - 48px);
+      flex: 1;
+      overflow: hidden;
+      background: #fafafa;
+      min-height: 0;
+    }
+
+    /* ACCORDION */
+    .accordion-wrapper {
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .accordion-item {
+      border-radius: 6px;
+      padding: 0;
+      margin: 8px 0;
+      background: white;
+      border: 1px solid #e0e0e0;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .accordion-item:hover {
+      border-color: #d0d0d0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .accordion-item.pending {
+      max-height: 65px;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+
+    .accordion-item.pending .accordion-content {
+      display: none;
+    }
+
+    .accordion-item.completed {
+      opacity: 0.85;
+      background: #e8f5e9;
+      max-height: 65px;
+      overflow: hidden;
+    }
+
+    .accordion-item.completed .accordion-header {
+      background: #e8f5e9;
+    }
+
+    .accordion-item.completed:hover {
+      opacity: 1;
+      cursor: pointer;
+      border-color: #4caf50;
+      background: #e8f5e9;
+    }
+
+    .accordion-item.completed:hover .accordion-header {
+      background: #e8f5e9;
+    }
+
+    .accordion-item.completed .accordion-content {
+      display: none;
+    }
+
+    .accordion-item.active-large.active {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 120, 212, 0.15);
+    }
+
+    .accordion-item.active-large.active .accordion-header {
+      background: #ffffff;
+      border-bottom: none;
+    }
+
+    /* HEADER */
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      background: white;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .accordion-item.pending .accordion-header {
+      background: #f5f5f5;
+    }
+
+    .accordion-item:hover .accordion-header {
+      background: #fafafa;
+    }
+
+    .accordion-item.pending:hover .accordion-header {
+      background: #f0f0f0;
+    }
+
+    .step-header-content {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .step-status {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e3f2fd;
+      color: #0078d4;
+      border: 2px solid #0078d4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .accordion-item.completed .step-status {
+      background: #4caf50;
+      color: white;
+      border-color: #4caf50;
+      font-size: 16px;
+    }
+
+    .accordion-item.active-large.active .step-status {
+      background: #0078d4;
+      color: white;
+      border-color: #0078d4;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+      margin: 0;
+      flex: 1;
+    }
+
+    .accordion-item.completed .step-title {
+      color: #999;
+    }
+
+    /* CONTENT */
+    .accordion-content {
+      display: block;
+      color: #333;
+      padding: 0 16px 16px 48px;
+      max-height: none;
+      overflow: visible;
+      background: white;
+    }
+
+    .accordion-item.active-large.active .accordion-content {
+      padding-top: 30px;
+    }
+
+    /* SECTIONS */
+    .section-block {
+      margin: 12px 0;
+      padding: 0;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #333;
+      text-transform: none;
+      margin: 0 0 10px 0;
+      letter-spacing: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .step-desc {
+      margin: 0 0 16px 0;
+      color: #666;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    /* TABLES */
+    .table-container {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .urls-table,
+    .copy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .urls-table tbody tr,
+    .copy-table tbody tr {
+      border-bottom: 1px solid #f0f0f0;
+      height: 32px;
+    }
+
+    .urls-table tbody tr:hover,
+    .copy-table tbody tr:hover {
+      background: #fafafa;
+    }
+
+    .table-label {
+      width: 25%;
+      padding: 10px 8px;
+      font-weight: 500;
+      color: #333;
+      text-align: left;
+      vertical-align: middle;
+      height: 32px;
+      display: table-cell;
+      word-break: break-word;
+    }
+
+    .table-value {
+      width: 50%;
+      padding: 0 8px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      color: #666;
+      font-size: 11px;
+      background: #f5f5f5;
+      border-radius: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      height: 32px;
+      display: table-cell;
+      vertical-align: middle;
+      white-space: nowrap;
+      line-height: 32px;
+    }
+
+    .table-action {
+      width: 25%;
+      padding: 0 0 0 8px;
+      text-align: center;
+      height: 32px;
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .url-link {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    /* INPUT SECTION */
+    .input-section {
+      margin: 12px 0;
+      padding: 12px;
+      background: #f5f9ff;
+      border: 1px solid #d0e8f2;
+      border-radius: 4px;
+    }
+
+    .input-section h4 {
+      margin: 0 0 10px 0;
+      font-size: 11px;
+      color: #0078d4;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .input-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-field label {
+      font-weight: 500;
+      font-size: 12px;
+      color: #333;
+    }
+
+    .input-field input {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 12px;
+      font-family: inherit;
+      background: white;
+      color: #333;
+      transition: border-color 0.15s;
+    }
+
+    .input-field input:focus {
+      outline: none;
+      border-color: #0078d4;
+      box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.1);
+    }
+
+    /* BUTTONS */
+    .copy-icon {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .urls-table td,
+    .copy-table td {
+      height: 32px;
+      vertical-align: middle;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #f5f5f5;
+      color: #333;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      min-width: 72px;
+      box-sizing: border-box;
+    }
+
+    .action-btn:hover {
+      background: #0078d4;
+      color: white;
+      border-color: #0078d4;
+    }
+
+    .action-btn:active {
+      background: #005a9e;
+      border-color: #005a9e;
+    }
+
+    .done-btn {
+      padding: 10px 16px;
+      background: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+      width: 100%;
+      transition: background 0.15s;
+    }
+
+    .done-btn:hover {
+      background: #005a9e;
+    }
+
+    .done-btn:active {
+      background: #004578;
+    }
+
+    .reset-btn {
+      padding: 8px 16px;
+      background: #999;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .reset-btn:hover {
+      background: #777;
+    }
+
+    /* COMPLETION */
+    .completion-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      text-align: center;
+      flex: 1;
+      background: #f8fbff;
+    }
+
+    .completion-card {
+      width: min(360px, 92%);
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 12px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .completion-illustration {
+      width: 220px;
+      max-width: 90%;
+      height: auto;
+      margin: 2px 0 6px;
+    }
+
+    .completion-message h3 {
+      font-size: 16px;
+      color: #0078d4;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .completion-message p {
+      color: #666;
+      margin: 0 0 8px 0;
+      font-size: 12px;
+    }
+
+    /* SCROLLBAR */
+    .accordion-wrapper::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .accordion-wrapper::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .accordion-wrapper::-webkit-scrollbar-thumb {
+      background: #c5c5c5;
+      border-radius: 4px;
+    }
+
+    .accordion-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #a0a0a0;
+    }
+  </style>
+</head>
+<body>
+  <div class="checklist-wrapper">
+    <!-- Custom titlebar s draggable -->
+    <div class="titlebar">
+      <h2>Checklist</h2>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn" id="edit-btn" title="Editovať">Edit</button>
+        <button class="titlebar-btn" id="minimize-btn" title="Minimalizuj">-</button>
+        <button class="titlebar-btn" id="close-btn" title="Zatvoriť">×</button>
+      </div>
+    </div>
+
+    <!-- Main checklist container -->
+    <div class="checklist-container" id="checklist-content"></div>
+  </div>
+
+  <div id="edit-modal" class="edit-modal" aria-hidden="true">
+    <div class="edit-modal-backdrop" data-action="close"></div>
+    <div class="edit-modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <form id="edit-form" class="edit-form" novalidate>
+        <div class="edit-modal-header">
+          <h3 id="edit-modal-title">Editovať checklist</h3>
+          <button type="button" class="edit-modal-close" data-action="close" aria-label="Zatvoriť">×</button>
+        </div>
+        <p class="edit-hint">Aktuálne zobrazený checklist môžeš upraviť priamo v tomto rozhraní.</p>
+        <div class="edit-form-grid">
+          <label>
+            Názov
+            <input id="edit-name" type="text" placeholder="Názov checklistu">
+          </label>
+          <label>
+            Verzia
+            <input id="edit-version" type="text" placeholder="Verzia">
+          </label>
+          <label>
+            Popis
+            <textarea id="edit-description" rows="2" placeholder="Krátky popis"></textarea>
+          </label>
+        </div>
+        <div class="edit-steps" id="edit-steps"></div>
+        <button type="button" id="add-step-btn" class="edit-add-step">Pridať krok</button>
+        <div class="edit-modal-actions">
+          <button type="button" class="edit-btn secondary" data-action="cancel">Zrušiť</button>
+          <button type="submit" class="edit-btn primary">Uložiť zmeny</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="checklist-badge" class="checklist-badge" aria-hidden="true">
+    <button class="checklist-badge-btn" id="checklist-badge-btn" type="button">Otvoriť checklist</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

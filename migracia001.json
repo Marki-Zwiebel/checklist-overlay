@@ -1,0 +1,181 @@
+{
+  "name": "Migrácia webu na i-host",
+  "description": "Komplexný checklist na migráciu webovej stránky na i-host hosting.",
+  "version": "1.0",
+  "steps": [
+    {
+      "id": "1",
+      "title": "Vstup údajov",
+      "description": "Zadajte potrebné informácie o webe pre migráciu",
+      "type": "input",
+      "fields": [
+        {
+          "name": "server",
+          "label": "Server",
+          "placeholder": "napr. 271275h6z2"
+        },
+        {
+          "name": "url",
+          "label": "URL stránky",
+          "placeholder": "alza.cz"
+        }
+      ],
+      "urls": [],
+      "copyItems": []
+    },
+    {
+      "id": "2",
+      "title": "Nastavenie FTP účtu na WebSupporte",
+      "description": "Nastaviť prístupové údaje do FTP pre Poliakov. Správny hosting nájdi pomocou domény.",
+      "type": "normal",
+      "fields": [],
+      "urls": [
+        {
+          "label": "Postup na Notion",
+          "url": "https://www.notion.so/Migr-cia-webu-s-bory-datab-za-formul-r-2a2ede250e6880d79042d66bae3b36f7?pvs=97#2a2ede250e688002b227d8264a824ec2"
+        },
+        {
+          "label": "Websupport",
+          "url": "https://admin.websupport.sk/sk/dashboard"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Doména",
+          "value": "{{url}}"
+        },
+        {
+          "name": "Heslo",
+          "value": "Cd1j4CCn+w14072021"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Vytvorenie serveru na i-host",
+      "description": "Použi SMOK rozhranie. Musíš byť prihlásený na VPN.",
+      "type": "normal",
+      "fields": [],
+      "urls": [
+        {
+          "label": "Postup na Notion",
+          "url": "https://www.notion.so/Migr-cia-webu-s-bory-datab-za-formul-r-2a2ede250e6880d79042d66bae3b36f7?pvs=97#2a8ede250e6880de9b9ec55d9aa06da8"
+        },
+        {
+          "label": "SMOK i-host",
+          "url": "https://smok.i-host.pl/"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "VPN PIN",
+          "value": "445639"
+        },
+        {
+          "name": "Klient",
+          "value": "WeNet SK, s.r.o."
+        },
+        {
+          "name": "Server",
+          "value": "{{server}}"
+        },
+        {
+          "name": "Doména",
+          "value": "{{url}}"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Nastavenie PHP verzie",
+      "description": "Po založení servera nastav PHP verziu podľa údaju vo Websupporte.",
+      "type": "normal",
+      "fields": [],
+      "urls": [
+        {
+          "label": "Postup na Notion",
+          "url": "https://www.notion.so/Migr-cia-webu-s-bory-datab-za-formul-r-2a2ede250e6880d79042d66bae3b36f7?pvs=97#2a8ede250e6880d3a883eb0415138241"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "8.x",
+          "value": "8.2"
+        },
+        {
+          "name": "7.4",
+          "value": "7.4"
+        },
+        {
+          "name": "7.2",
+          "value": "7.2"
+        },
+        {
+          "name": "5.6",
+          "value": "7.2"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Zadanie migrácie",
+      "description": "V SMOKU zadať požiadavku na migráciu webu.",
+      "type": "normal",
+      "fields": [],
+      "urls": [
+        {
+          "label": "Postup na Notion",
+          "url": "https://www.notion.so/Migr-cia-webu-s-bory-datab-za-formul-r-2a2ede250e6880d79042d66bae3b36f7#2a8ede250e6880f1802fe56aeeaa222c"
+        },
+        {
+          "label": "SMOK i-host",
+          "url": "https://smok.i-host.pl/"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Názov domény",
+          "value": "{{url}}"
+        },
+        {
+          "name": "Adresa servera",
+          "value": "{{url}}"
+        },
+        {
+          "name": "Prihlásenie",
+          "value": "{{url}}"
+        },
+        {
+          "name": "Heslo",
+          "value": "Cd1j4CCn+w14072021"
+        },
+        {
+          "name": "Cesta",
+          "value": "/{{url}}/web"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Odoslanie e-mailu",
+      "description": "Po založení požiadavky na migráciu odoslať e-mail pre Poliakov.",
+      "type": "normal",
+      "fields": [],
+      "urls": [],
+      "copyItems": [
+        {
+          "name": "Príjemca",
+          "value": "helpdesk@csgroup.pl"
+        },
+        {
+          "name": "Predmet",
+          "value": "Migration i-host"
+        },
+        {
+          "name": "Text e-mailu",
+          "value": "server name: {{server}} | doména: {{url}}"
+        }
+      ]
+    }
+  ]
+}

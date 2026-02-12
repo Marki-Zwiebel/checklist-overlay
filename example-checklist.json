@@ -1,0 +1,167 @@
+{
+  "name": "Migrácia webu na i-host",
+  "description": "Komplexný checklist na migráciu webovej stránky na i-host hosting",
+  "version": "1.0",
+  "steps": [
+    {
+      "id": 1,
+      "title": "Vstup údajov",
+      "description": "Zadajte potrebné informácie pre migráciu",
+      "type": "input",
+      "fields": [
+        {
+          "name": "server",
+          "label": "Server",
+          "placeholder": "napr. ftp.i-host.sk"
+        },
+        {
+          "name": "url",
+          "label": "URL stránky",
+          "placeholder": "napr. https://mysite.com"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Príprava servera",
+      "description": "Prihlásenie sa na FTP a príprava priečinkov",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "i-host dokumentácia",
+          "url": "https://www.i-host.sk/help/"
+        },
+        {
+          "label": "FTP klient FileZilla",
+          "url": "https://filezilla-project.org/"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "FTP host",
+          "value": "ftp.i-host.sk"
+        },
+        {
+          "name": "Verejný priečinok",
+          "value": "www"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Záloha originálnej stránky",
+      "description": "Vytvorenie zálohy pred migráciou",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "cPanel zálohy",
+          "url": "https://example.com/cpanel-backup"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Priečinok zálohy",
+          "value": "public_html/backup_2026"
+        },
+        {
+          "name": "DB export príkaz",
+          "value": "mysqldump -u user -p database_name > backup.sql"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Upload súborov",
+      "description": "Nahratie súborov na server",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "SFTP bezpečné pripojenie",
+          "url": "https://www.i-host.sk/help/sftp"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Port",
+          "value": "22"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Konfigurácia MySQL",
+      "description": "Nastavenie databázy",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "phpMyAdmin",
+          "url": "https://example.com/phpmyadmin"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Database prefix",
+          "value": "wp_"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Testovanie",
+      "description": "Kontrola funkčnosti",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "Testovacia URL",
+          "url": "https://mysite.com"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Admin URL",
+          "value": "https://mysite.com/wp-admin"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "DNS zmeny",
+      "description": "Preklopenie DNS na nový server",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "DNS guide",
+          "url": "https://www.i-host.sk/help/dns"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "NS server 1",
+          "value": "ns1.i-host.sk"
+        },
+        {
+          "name": "NS server 2",
+          "value": "ns2.i-host.sk"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Finalizácia",
+      "description": "Posledné kroky a verifikácia",
+      "type": "normal",
+      "urls": [
+        {
+          "label": "SSL certifikát",
+          "url": "https://www.i-host.sk/help/ssl"
+        }
+      ],
+      "copyItems": [
+        {
+          "name": "Kontrolný príkaz DNS",
+          "value": "nslookup mysite.com"
+        }
+      ]
+    }
+  ]
+}

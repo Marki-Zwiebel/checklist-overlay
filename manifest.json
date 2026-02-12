@@ -1,0 +1,16 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Pracovný Checklist",
+  "version": "1.0",
+  "description": "Plávajúci checklist pre produktívnosť",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
